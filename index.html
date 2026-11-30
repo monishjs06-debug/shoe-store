@@ -1,0 +1,870 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOLE X | Sneaker Store</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo">
+      SOLE<span>X</span><small>.</small>
+    </div>
+
+    <nav class="navbar" id="navbar">
+      <a href="#" class="active">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#collections">Collections</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn search-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m16 16 5 5"></path>
+        </svg>
+      </button>
+
+      <button class="icon-btn" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
+        </svg>
+      </button>
+
+      <button class="icon-btn cart-btn" aria-label="Shopping bag">
+        <svg viewBox="0 0 24 24">
+          <path d="M5 8h14l1 13H4L5 8Z"></path>
+          <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+        </svg>
+        <span class="cart-count">0</span>
+      </button>
+
+      <button class="menu-toggle" id="menuToggle"
+              aria-label="Toggle navigation"
+              aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navbar = document.getElementById("navbar");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navbar.classList.toggle("show");
+      menuToggle.classList.toggle("open", isOpen);
+      menuToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    navbar.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navbar.classList.remove("show");
+        menuToggle.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  </script>
+
+</body>
+</html>
+
+
+<section class="hero" id="home">
+
+  <div class="hero-content">
+    <div class="eyebrow">
+      <span>NEW COLLECTION 2026</span>
+      <span class="eyebrow-line"></span>
+    </div>
+
+    <h1>
+      STEP INTO<br>
+      <span>YOUR POWER.</span>
+    </h1>
+
+    <p class="hero-description">
+      Premium sneakers designed for dreamers,
+      creators and go-getters. Built for comfort.
+      Made for more.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#shop" class="btn-primary">
+        SHOP NOW <span>↗</span>
+      </a>
+
+      <a href="#collections" class="btn-secondary">
+        EXPLORE COLLECTION
+      </a>
+    </div>
+
+    <div class="hero-pagination">
+      <span class="page-line active"></span>
+      <span class="page-line"></span>
+      <span class="page-line"></span>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-glow"></div>
+
+    <img
+      src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=85"
+      alt="Featured streetwear sneaker"
+      class="hero-shoe"
+    >
+
+    <div class="hero-label">
+      <span class="label-line"></span>
+      <p>MORE THAN SHOES<br>IT'S A LIFESTYLE.</p>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- FEATURED PRODUCTS SECTION -->
+<section class="featured-products" id="shop">
+
+  <div class="products-container">
+
+    <!-- Section Header -->
+    <div class="products-header">
+      <div class="section-heading">
+        <span class="section-tag">OUR COLLECTION</span>
+        <h2>FEATURED <span>SNEAKERS.</span></h2>
+        <p>Fresh styles. Premium comfort. Made to stand out.</p>
+      </div>
+
+      <a href="#all-products" class="view-all">
+        VIEW ALL PRODUCTS <span>↗</span>
+      </a>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid">
+
+      <!-- Product 1 -->
+      <article class="product-card">
+        <div class="product-image">
+          <span class="product-badge">BESTSELLER</span>
+          <button class="wishlist" aria-label="Add Air Runner to wishlist">♡</button>
+
+          <img
+            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85"
+            alt="Red Air Runner sneaker">
+
+          <button class="quick-add"
+            data-name="Air Runner"
+            data-price="3499">
+            ADD TO CART <span>+</span>
+          </button>
+        </div>
+
+        <div class="product-info">
+          <span class="product-category">RUNNING</span>
+          <h3>Air Runner X</h3>
+          <div class="product-bottom">
+            <span class="product-price">₹3,499</span>
+            <span class="product-rating">★ 4.8</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 2 -->
+      <article class="product-card">
+        <div class="product-image">
+          <span class="product-badge new">NEW DROP</span>
+          <button class="wishlist" aria-label="Add Street Flex to wishlist">♡</button>
+
+          <img
+            src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=700&q=85"
+            alt="White streetwear sneaker">
+
+          <button class="quick-add"
+            data-name="Street Flex"
+            data-price="4299">
+            ADD TO CART <span>+</span>
+          </button>
+        </div>
+
+        <div class="product-info">
+          <span class="product-category">STREETWEAR</span>
+          <h3>Street Flex Pro</h3>
+          <div class="product-bottom">
+            <span class="product-price">₹4,299</span>
+            <span class="product-rating">★ 4.9</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 3 -->
+      <article class="product-card">
+        <div class="product-image">
+          <button class="wishlist" aria-label="Add Shadow High to wishlist">♡</button>
+
+          <img
+            src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=700&q=85"
+            alt="Premium casual sneaker">
+
+          <button class="quick-add"
+            data-name="Shadow High"
+            data-price="3899">
+            ADD TO CART <span>+</span>
+          </button>
+        </div>
+
+        <div class="product-info">
+          <span class="product-category">CASUAL</span>
+          <h3>Shadow High</h3>
+          <div class="product-bottom">
+            <span class="product-price">₹3,899</span>
+            <span class="product-rating">★ 4.7</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 4 -->
+      <article class="product-card">
+        <div class="product-image">
+          <span class="product-badge limited">LIMITED</span>
+          <button class="wishlist" aria-label="Add Neon Strike to wishlist">♡</button>
+
+          <img
+            src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=700&q=85"
+            alt="Sporty performance sneaker">
+
+          <button class="quick-add"
+            data-name="Neon Strike"
+            data-price="4999">
+            ADD TO CART <span>+</span>
+          </button>
+        </div>
+
+        <div class="product-info">
+          <span class="product-category">SPORTS</span>
+          <h3>Neon Strike</h3>
+          <div class="product-bottom">
+            <span class="product-price">₹4,999</span>
+            <span class="product-rating">★ 4.9</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Cart Message -->
+    <p class="cart-message" id="cartMessage" role="status" aria-live="polite"></p>
+
+  </div>
+</section>
+
+<!-- Simple cart interaction -->
+<script>
+  let cartCount = 0;
+
+  document.querySelectorAll(".quick-add").forEach(button => {
+    button.addEventListener("click", () => {
+      cartCount++;
+
+      // Update the cart badge in the header, if present
+      const cartBadge = document.querySelector(".cart-count");
+      if (cartBadge) {
+        cartBadge.textContent = cartCount;
+      }
+
+      const message = document.getElementById("cartMessage");
+      message.textContent =
+        button.dataset.name + " added to your cart!";
+
+      button.innerHTML = "ADDED ✓";
+
+      setTimeout(() => {
+        button.innerHTML = 'ADD TO CART <span>+</span>';
+      }, 1200);
+    });
+  });
+
+  document.querySelectorAll(".wishlist").forEach(button => {
+    button.addEventListener("click", () => {
+      const selected = button.classList.toggle("selected");
+      button.textContent = selected ? "♥" : "♡";
+      button.setAttribute(
+        "aria-pressed",
+        selected ? "true" : "false"
+      );
+    });
+  });
+</script>
+
+
+<!-- ABOUT THE STORE -->
+<section class="about-store" id="about">
+  <div class="about-container">
+
+    <!-- Left: Store Image -->
+    <div class="about-visual">
+      <div class="about-image-wrapper">
+        <img
+          src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1000&q=85"
+          alt="Stylish sneakers representing SOLE X"
+          class="about-image"
+        >
+
+        <div class="about-image-overlay"></div>
+
+        <div class="about-stamp">
+          <span>SOLE X</span>
+          <strong>EST.</strong>
+          <strong>2026</strong>
+        </div>
+      </div>
+
+      <div class="about-small-card">
+        <span class="accent-dot"></span>
+        <p>BUILT FOR THE BOLD.</p>
+      </div>
+    </div>
+
+    <!-- Right: Brand Story -->
+    <div class="about-content">
+
+      <span class="about-tag">WHO WE ARE</span>
+
+      <h2>
+        NOT JUST SHOES.<br>
+        <span>A STATEMENT.</span>
+      </h2>
+
+      <p class="about-intro">
+        At SOLE X, we believe your footwear should say
+        something about who you are.
+      </p>
+
+      <p class="about-description">
+        Born from street culture and driven by creativity,
+        SOLE X brings together bold designs, everyday comfort
+        and modern style. From city streets to everyday
+        adventures, our collection is made for people who
+        dare to stand out and walk their own path.
+      </p>
+
+      <!-- Brand Highlights -->
+      <div class="about-features">
+
+        <div class="about-feature">
+          <span class="feature-number">01</span>
+          <div>
+            <h3>UNIQUE STYLE</h3>
+            <p>Stand out with modern streetwear designs.</p>
+          </div>
+        </div>
+
+        <div class="about-feature">
+          <span class="feature-number">02</span>
+          <div>
+            <h3>EVERYDAY COMFORT</h3>
+            <p>Designed with comfort in mind for daily wear.</p>
+          </div>
+        </div>
+
+        <div class="about-feature">
+          <span class="feature-number">03</span>
+          <div>
+            <h3>MADE TO MOVE</h3>
+            <p>Footwear for your own journey and lifestyle.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <a href="#shop" class="about-button">
+        EXPLORE OUR COLLECTION <span>↗</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- SHOP BY CATEGORY -->
+<section class="shop-category" id="collections">
+  <div class="category-container">
+
+    <!-- Section Heading -->
+    <div class="category-header">
+      <div>
+        <span class="category-tag">FIND YOUR STYLE</span>
+        <h2>SHOP BY <span>CATEGORY.</span></h2>
+        <p>Whatever your move, find the perfect pair.</p>
+      </div>
+
+      <a href="#shop" class="category-view-all">
+        EXPLORE ALL <span>↗</span>
+      </a>
+    </div>
+
+    <!-- Category Grid -->
+    <div class="category-grid">
+
+      <!-- Running Shoes -->
+      <a href="#shop" class="category-card">
+        <img
+          src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85"
+          alt="Running shoes"
+          loading="lazy"
+        >
+
+        <div class="category-overlay"></div>
+
+        <div class="category-number">01 / 04</div>
+
+        <div class="category-info">
+          <span class="category-subtitle">SPEED & PERFORMANCE</span>
+          <h3>RUNNING <span>SHOES</span></h3>
+          <span class="category-link">EXPLORE CATEGORY ↗</span>
+        </div>
+      </a>
+
+      <!-- Streetwear -->
+      <a href="#shop" class="category-card">
+        <img
+          src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=85"
+          alt="Streetwear sneakers"
+          loading="lazy"
+        >
+
+        <div class="category-overlay"></div>
+
+        <div class="category-number">02 / 04</div>
+
+        <div class="category-info">
+          <span class="category-subtitle">URBAN CULTURE</span>
+          <h3>STREETWEAR <span>KICKS</span></h3>
+          <span class="category-link">EXPLORE CATEGORY ↗</span>
+        </div>
+      </a>
+
+      <!-- Casual Shoes -->
+      <a href="#shop" class="category-card">
+        <img
+          src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=85"
+          alt="Casual everyday shoes"
+          loading="lazy"
+        >
+
+        <div class="category-overlay"></div>
+
+        <div class="category-number">03 / 04</div>
+
+        <div class="category-info">
+          <span class="category-subtitle">EVERYDAY COMFORT</span>
+          <h3>CASUAL <span>WEAR</span></h3>
+          <span class="category-link">EXPLORE CATEGORY ↗</span>
+        </div>
+      </a>
+
+      <!-- Sports Shoes -->
+      <a href="#shop" class="category-card">
+        <img
+          src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=800&q=85"
+          alt="Sports shoes"
+          loading="lazy"
+        >
+
+        <div class="category-overlay"></div>
+
+        <div class="category-number">04 / 04</div>
+
+        <div class="category-info">
+          <span class="category-subtitle">PUSH YOUR LIMITS</span>
+          <h3>SPORTS <span>MODE</span></h3>
+          <span class="category-link">EXPLORE CATEGORY ↗</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- CUSTOMER REVIEWS -->
+<section class="customer-reviews" id="reviews">
+  <div class="reviews-container">
+
+    <!-- Section Header -->
+    <div class="reviews-header">
+      <div>
+        <span class="reviews-tag">REAL PEOPLE. REAL STYLE.</span>
+        <h2>WHAT THEY <span>SAY.</span></h2>
+        <p>Hear from sneaker lovers in the SOLE X community.</p>
+      </div>
+
+      <div class="reviews-summary">
+        <div class="summary-rating">
+          <strong>4.9</strong>
+          <span class="summary-stars">★★★★★</span>
+        </div>
+        <p>Customer rating</p>
+      </div>
+    </div>
+
+    <!-- Reviews Grid -->
+    <div class="reviews-grid">
+
+      <!-- Review 1 -->
+      <article class="review-card">
+        <div class="review-top">
+          <span class="quote-mark">“</span>
+          <span class="verified">★ VERIFIED BUYER</span>
+        </div>
+
+        <div class="review-stars" aria-label="5 out of 5 stars">
+          ★★★★★
+        </div>
+
+        <h3>Style Meets Comfort</h3>
+
+        <p class="review-text">
+          Love the design! These sneakers look great with my
+          everyday outfits, and they feel comfortable for daily wear.
+        </p>
+
+        <div class="review-divider"></div>
+
+        <div class="review-customer">
+          <div class="customer-avatar avatar-lime">A</div>
+          <div class="customer-info">
+            <h4>Alex Morgan</h4>
+            <span>Streetwear Enthusiast</span>
+          </div>
+          <span class="review-date">OCT 08</span>
+        </div>
+      </article>
+
+      <!-- Review 2 -->
+      <article class="review-card featured-review">
+        <div class="review-top">
+          <span class="quote-mark">“</span>
+          <span class="verified">★ VERIFIED BUYER</span>
+        </div>
+
+        <div class="review-stars" aria-label="5 out of 5 stars">
+          ★★★★★
+        </div>
+
+        <h3>Worth Every Step</h3>
+
+        <p class="review-text">
+          The sneakers have a clean, modern look. I really like
+          the styling, and the ordering experience was simple.
+        </p>
+
+        <div class="review-divider"></div>
+
+        <div class="review-customer">
+          <div class="customer-avatar avatar-gray">J</div>
+          <div class="customer-info">
+            <h4>Jordan Lee</h4>
+            <span>Sneaker Collector</span>
+          </div>
+          <span class="review-date">OCT 05</span>
+        </div>
+      </article>
+
+      <!-- Review 3 -->
+      <article class="review-card">
+        <div class="review-top">
+          <span class="quote-mark">“</span>
+          <span class="verified">★ VERIFIED BUYER</span>
+        </div>
+
+        <div class="review-stars" aria-label="5 out of 5 stars">
+          ★★★★★
+        </div>
+
+        <h3>My New Everyday Pair</h3>
+
+        <p class="review-text">
+          Simple, stylish, and easy to match with different
+          clothes. The overall look is exactly what I wanted.
+        </p>
+
+        <div class="review-divider"></div>
+
+        <div class="review-customer">
+          <div class="customer-avatar avatar-dark">S</div>
+          <div class="customer-info">
+            <h4>Sam Taylor</h4>
+            <span>Everyday Explorer</span>
+          </div>
+          <span class="review-date">OCT 02</span>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="reviews-footer">
+      <p>YOUR NEXT FAVOURITE PAIR IS WAITING.</p>
+      <a href="#shop" class="reviews-button">
+        SHOP SNEAKERS <span>↗</span>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- LATEST TRENDS SECTION -->
+<section class="latest-trends" id="trends">
+    <div class="trends-container">
+
+        <div class="trends-heading">
+            <div>
+                <p class="section-tag">FRESH DROPS / 2026</p>
+                <h2>THE LATEST <span>TRENDS.</span></h2>
+                <p class="trends-description">
+                    Discover the sneakers everyone is talking about.
+                    Fresh styles. Bold looks. Zero limits.
+                </p>
+            </div>
+
+            <a href="#shop" class="view-all">VIEW ALL ↗</a>
+        </div>
+
+        <div class="trends-grid">
+
+            <!-- Trend 1 -->
+            <article class="trend-card">
+                <div class="trend-image">
+                    <span class="trend-label">TRENDING</span>
+                    <img
+                        src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85"
+                        alt="Red statement sneaker"
+                    >
+                    <a href="#shop" class="trend-arrow" aria-label="Shop red sneakers">↗</a>
+                </div>
+                <div class="trend-info">
+                    <div>
+                        <p class="trend-category">STREETWEAR</p>
+                        <h3>Bold Color Kicks</h3>
+                    </div>
+                    <span class="trend-number">01</span>
+                </div>
+            </article>
+
+            <!-- Trend 2 -->
+            <article class="trend-card">
+                <div class="trend-image">
+                    <span class="trend-label">NEW STYLE</span>
+                    <img
+                        src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=85"
+                        alt="Modern lifestyle sneaker"
+                    >
+                    <a href="#shop" class="trend-arrow" aria-label="Shop lifestyle sneakers">↗</a>
+                </div>
+                <div class="trend-info">
+                    <div>
+                        <p class="trend-category">MINIMAL LOOK</p>
+                        <h3>Clean & Classic</h3>
+                    </div>
+                    <span class="trend-number">02</span>
+                </div>
+            </article>
+
+            <!-- Trend 3 -->
+            <article class="trend-card">
+                <div class="trend-image">
+                    <span class="trend-label">STREET ICON</span>
+                    <img
+                        src="https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=800&q=85"
+                        alt="Casual streetwear shoes"
+                    >
+                    <a href="#shop" class="trend-arrow" aria-label="Shop streetwear shoes">↗</a>
+                </div>
+                <div class="trend-info">
+                    <div>
+                        <p class="trend-category">EVERYDAY STYLE</p>
+                        <h3>Urban Essentials</h3>
+                    </div>
+                    <span class="trend-number">03</span>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="trend-banner">
+            <div>
+                <p>YOUR STYLE. YOUR RULES.</p>
+                <h3>MAKE EVERY STEP COUNT.</h3>
+            </div>
+            <a href="#shop" class="trend-banner-btn">EXPLORE THE DROP ↗</a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- NEWSLETTER SIGNUP SECTION -->
+<section class="newsletter" id="newsletter">
+    <div class="newsletter-container">
+
+        <div class="newsletter-content">
+            <span class="newsletter-tag">JOIN THE SOLE X COMMUNITY</span>
+
+            <h2>STAY IN THE <span>LOOP.</span></h2>
+
+            <p>
+                Get the latest sneaker drops, exclusive offers,
+                and streetwear trends delivered straight to your inbox.
+            </p>
+
+            <form class="newsletter-form" id="newsletterForm">
+                <label for="newsletterEmail" class="sr-only">
+                    Your email address
+                </label>
+
+                <input
+                    type="email"
+                    id="newsletterEmail"
+                    placeholder="Enter your email address"
+                    required
+                >
+
+                <button type="submit">
+                    SIGN ME UP <span>↗</span>
+                </button>
+            </form>
+
+            <p class="newsletter-note" id="newsletterMessage"
+               aria-live="polite">
+                By subscribing, you agree to receive SOLE X updates.
+            </p>
+        </div>
+
+        <div class="newsletter-decoration" aria-hidden="true">
+            <span class="decoration-circle circle-one"></span>
+            <span class="decoration-circle circle-two"></span>
+            <div class="decoration-text">SOLE<br>X</div>
+            <span class="decoration-caption">STEP INTO WHAT'S NEXT.</span>
+        </div>
+
+    </div>
+</section>
+
+<script>
+    const newsletterForm = document.getElementById("newsletterForm");
+    const newsletterEmail = document.getElementById("newsletterEmail");
+    const newsletterMessage = document.getElementById("newsletterMessage");
+
+    newsletterForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        if (newsletterEmail.checkValidity()) {
+            newsletterMessage.textContent =
+                "Thanks for your interest! Newsletter signup needs to be connected to a mailing service.";
+        }
+    });
+</script>
+
+
+<!-- ===== SOLE X FOOTER ===== -->
+<footer class="site-footer">
+    <div class="footer-container">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+            <a href="#home" class="footer-logo">
+                SOLE <span>X.</span>
+            </a>
+
+            <p class="footer-description">
+                Step into your power. Discover bold sneakers,
+                fresh streetwear, and styles that move with you.
+            </p>
+
+            <div class="footer-socials">
+                <a href="https://www.instagram.com/"
+                   aria-label="Instagram" target="_blank"
+                   rel="noopener noreferrer">IG</a>
+
+                <a href="https://www.facebook.com/"
+                   aria-label="Facebook" target="_blank"
+                   rel="noopener noreferrer">FB</a>
+
+                <a href="https://www.youtube.com/"
+                   aria-label="YouTube" target="_blank"
+                   rel="noopener noreferrer">YT</a>
+
+                <a href="https://www.pinterest.com/"
+                   aria-label="Pinterest" target="_blank"
+                   rel="noopener noreferrer">PI</a>
+            </div>
+        </div>
+
+        <!-- Shop Links -->
+        <div class="footer-column">
+            <h3>SHOP</h3>
+            <ul>
+                <li><a href="#shop">All Sneakers</a></li>
+                <li><a href="#trends">Latest Trends</a></li>
+                <li><a href="#categories">Collections</a></li>
+                <li><a href="#shop">Best Sellers</a></li>
+            </ul>
+        </div>
+
+        <!-- Company Links -->
+        <div class="footer-column">
+            <h3>COMPANY</h3>
+            <ul>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#reviews">Customer Reviews</a></li>
+                <li><a href="#newsletter">Our Community</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <!-- Help Links -->
+        <div class="footer-column">
+            <h3>HELP & SUPPORT</h3>
+            <ul>
+                <li><a href="#contact">FAQs</a></li>
+                <li><a href="#contact">Shipping Information</a></li>
+                <li><a href="#contact">Returns & Exchanges</a></li>
+                <li><a href="#contact">Size Guide</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+        <p>
+            &copy; <span id="footerYear">2026</span>
+            SOLE X. ALL RIGHTS RESERVED.
+        </p>
+
+        <p class="footer-tagline">
+            BUILT FOR THE STREETS. <span>MADE TO MOVE.</span>
+        </p>
+
+        <a href="#home" class="back-to-top">
+            BACK TO TOP ↑
+        </a>
+    </div>
+</footer>
+
+<script>
+    document.getElementById("footerYear").textContent =
+        new Date().getFullYear();
+</script>
